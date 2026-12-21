@@ -1,16 +1,22 @@
 class Solution {
+private:
+    int reverse(int x) {
+        long long rev = 0;
+        while(x > 0) {
+            int digit = x % 10;
+            x = x / 10;
+
+            rev = (rev * 10) + digit;
+        }
+
+        return rev;
+    }
 public:
     bool isPalindrome(int x) {
         if(x < 0) return false;
-        long long rev = 0;
-        int temp = x;
-        while(temp != 0)
-        {
-            int num = temp % 10;
-            temp = temp / 10;
-            rev = rev*10 + num;
-        }
-        if(rev - x == 0) return true;
-        return false;
+
+        int rev = reverse(x);
+
+        return rev == x;
     }
 };
