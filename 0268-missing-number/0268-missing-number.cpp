@@ -12,8 +12,7 @@ public:
                 i++;
                 continue;
             }
-
-            if(nums[i] != i) {
+            else if(nums[i] != i) {
                 swap(nums[i], nums[nums[i]]);
             }
             else
